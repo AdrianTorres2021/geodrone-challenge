@@ -1,0 +1,22 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Sin estaciones y el recorrido mas corto mide 1300 con bateria 1000: cada cliente se alcanza solo, pero no todos. Esperado: INFACTIBLE
+NOMBRE esp_14_bateria_insuficiente
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 800 100
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+400 50
+CLIENTES
+4
+300 50
+510 50
+80 50
+730 50
+ESTACIONES
+0
+OBSTACULOS
+0

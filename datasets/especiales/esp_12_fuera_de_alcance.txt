@@ -1,0 +1,21 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# El cliente 2 queda a 550 de la estacion mas cercana y la bateria es 300. Esperado: INFACTIBLE (C2 fuera de alcance)
+NOMBRE esp_12_fuera_de_alcance
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 1000 200
+AUTONOMIA 300
+VELOCIDAD 10
+RETORNA 1
+BASE
+100 100
+CLIENTES
+2
+200 100
+900 100
+ESTACIONES
+1
+350 100
+OBSTACULOS
+0

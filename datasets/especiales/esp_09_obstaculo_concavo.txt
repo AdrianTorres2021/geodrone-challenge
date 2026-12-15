@@ -1,0 +1,20 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Obstaculo en forma de U (no convexo) con el cliente metido adentro de la U. Costo esperado: 447.703
+NOMBRE esp_09_obstaculo_concavo
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 240 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+120 20
+CLIENTES
+1
+120 100
+ESTACIONES
+0
+OBSTACULOS
+1
+8 80 50 160 50 160 150 140 150 140 70 100 70 100 150 80 150

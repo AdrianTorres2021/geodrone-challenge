@@ -1,0 +1,20 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# El vuelo directo pasa por dos vertices opuestos (la diagonal), no vale. Costo esperado: 288.444
+NOMBRE esp_04_diagonal
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 50
+CLIENTES
+1
+150 150
+ESTACIONES
+0
+OBSTACULOS
+1
+4 90 90 110 90 110 110 90 110

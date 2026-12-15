@@ -1,0 +1,20 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# La trayectoria va pegada al lado de abajo del obstaculo, es valida. Costo esperado: 200
+NOMBRE esp_03_tangente
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 100
+CLIENTES
+1
+150 100
+ESTACIONES
+0
+OBSTACULOS
+1
+4 90 100 110 100 110 130 90 130

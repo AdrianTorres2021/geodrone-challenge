@@ -1,0 +1,6 @@
+grupo,algoritmo,casos,AC,WA,TLE,MLE,RE,t_medio_ms,t_max_ms,gap_medio_pct,gap_max_pct,casos_con_gap,memoria_max_mib
+extreme,backtracking,3,1,0,2,0,0,10559.874,14983.832,0.000,0.000,1,6.969
+extreme,heldkarp,3,2,0,0,1,0,1813.582,1901.487,0.000,0.000,1,14.566
+extreme,greedy,3,3,0,0,0,0,1809.131,1895.609,7.928,7.928,1,6.906
+extreme,2opt,3,3,0,0,0,0,1812.745,1856.022,0.000,0.000,1,6.914
+extreme,random,3,3,0,0,0,0,1811.626,1863.118,0.000,0.000,1,6.938

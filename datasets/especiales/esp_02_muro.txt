@@ -1,0 +1,21 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Un muro tapa el vuelo directo, hay que rodearlo por sus vertices. Costo esperado: 296.125
+NOMBRE esp_02_muro
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 100
+CLIENTES
+1
+150 100
+ESTACIONES
+1
+100 180
+OBSTACULOS
+1
+4 90 50 110 50 110 150 90 150

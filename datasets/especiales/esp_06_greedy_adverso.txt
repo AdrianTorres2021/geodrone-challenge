@@ -1,0 +1,22 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Clientes en linea a los dos lados de la base: el greedy va y viene. Optimo 1300, greedy 1500 (la bateria alcanza de sobra)
+NOMBRE esp_06_greedy_adverso
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 800 100
+AUTONOMIA 2000
+VELOCIDAD 10
+RETORNA 1
+BASE
+400 50
+CLIENTES
+4
+300 50
+510 50
+80 50
+730 50
+ESTACIONES
+0
+OBSTACULOS
+0

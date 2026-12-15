@@ -1,0 +1,21 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Dos clientes en la misma coordenada y todo en linea con la base. Costo esperado: 200
+NOMBRE esp_08_puntos_coincidentes
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 100
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 50
+CLIENTES
+3
+100 50
+100 50
+150 50
+ESTACIONES
+0
+OBSTACULOS
+0

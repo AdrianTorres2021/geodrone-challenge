@@ -1,0 +1,20 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Base y clientes en la misma diagonal: a la vuelta el dron pasa por encima de C1 sin volver a atenderlo. Costo esperado: 11.314
+NOMBRE esp_13_clientes_en_linea
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+10 10
+CLIENTES
+2
+11 11
+14 14
+ESTACIONES
+0
+OBSTACULOS
+0

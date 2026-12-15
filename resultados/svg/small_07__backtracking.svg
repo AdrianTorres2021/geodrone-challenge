@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840.0" height="886.0" viewBox="0 0 840.0 886.0" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40.0" y="22" font-size="15" font-weight="bold">small_07 - backtracking - OPTIMO</text>
+<text x="40.0" y="40" font-size="12" fill="#555555">costo 2590.4 | clientes 6 | obstaculos 4 | estaciones 1</text>
+<rect x="40.0" y="86.0" width="760.0" height="760.0" fill="none" stroke="#cccccc"/>
+<polygon points="203.4,536.7 210.2,570.9 255.1,577.7 266.5,570.9 268.8,518.4 205.7,524.5 " fill="#f2c4c4" stroke="#b23b3b" stroke-width="1.2"/>
+<polygon points="535.5,282.8 613.8,282.8 642.7,281.3 645.0,239.5 630.5,178.7 537.8,163.5 " fill="#f2c4c4" stroke="#b23b3b" stroke-width="1.2"/>
+<polygon points="634.3,741.1 641.2,780.6 679.2,782.2 695.1,781.4 689.0,741.9 679.9,736.6 664.0,737.3 638.1,739.6 " fill="#f2c4c4" stroke="#b23b3b" stroke-width="1.2"/>
+<polygon points="491.4,350.5 496.0,372.5 536.3,366.4 543.9,362.6 543.9,353.5 537.0,304.1 496.0,303.4 " fill="#f2c4c4" stroke="#b23b3b" stroke-width="1.2"/>
+<polyline points="233.8,660.6 106.9,710.7 195.0,531.4 205.7,524.5 597.1,429.5 674.6,476.6 691.3,222.8 630.5,178.7 445.8,108.0 331.1,288.2 266.5,570.9 233.8,660.6 " fill="none" stroke="#1f6feb" stroke-width="2"/>
+<rect x="669.6" y="471.6" width="10" height="10" fill="#2da44e"/>
+<circle cx="106.9" cy="710.7" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="113.9" y="704.7" font-size="11">C1</text>
+<circle cx="691.3" cy="222.8" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="698.3" y="216.8" font-size="11">C2</text>
+<circle cx="597.1" cy="429.5" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="604.1" y="423.5" font-size="11">C3</text>
+<circle cx="331.1" cy="288.2" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="338.1" y="282.2" font-size="11">C4</text>
+<circle cx="195.0" cy="531.4" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="202.0" y="525.4" font-size="11">C5</text>
+<circle cx="445.8" cy="108.0" r="5" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+<text x="452.8" y="102.0" font-size="11">C6</text>
+<path d="M 233.8 652.6 l 8 8 l -8 8 l -8 -8 z" fill="#f59e0b" stroke="#92400e"/>
+<text x="243.8" y="674.6" font-size="11" font-weight="bold" fill="#92400e">Base</text>
+</svg>

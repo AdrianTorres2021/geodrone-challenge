@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GeoDrone: optimización de rutas de reparto con dron sobre el mapa real de La Molina, con obstáculos, batería y estaciones de recarga.">
+<title>GeoDrone · La Molina</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root { --fondo:#14121C; --sup:#1E1A29; --sup2:#2A2438; --borde:#3D3654; --texto:#F5F1E8; --tenue:#A9A1B8;
+          --ambar:#FFB020; --coral:#FF6B5A; --azul:#2F6FED; --verde:#37D399; --cerro:#8D6E63; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; font-family: "Segoe UI", system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+  #panel { width: 372px; flex: none; padding: 22px 20px 16px; overflow-y: auto; border-right: 1px solid var(--borde); }
+  #mapa { flex: 1; min-width: 0; background: #ddd; }
+  .rotulo { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ambar); font-weight: 600; margin: 20px 0 8px; }
+  h1 { font-size: 25px; margin: 2px 0 6px; line-height: 1.15; }
+  p.sub { margin: 0; color: var(--tenue); font-size: 13.5px; line-height: 1.45; }
+  .segmentos { display: flex; gap: 6px; }
+  .segmentos button { flex: 1; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--borde); background: var(--sup); color: var(--tenue);
+                      font: inherit; font-size: 13px; cursor: pointer; }
+  .segmentos button.activo { background: var(--ambar); border-color: var(--ambar); color: #14121C; font-weight: 700; }
+  .alg { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 10px; align-items: center; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px;
+         border-radius: 10px; border: 1px solid var(--borde); background: var(--sup); color: var(--texto); font: inherit; cursor: pointer; }
+  .alg.activo { border-color: var(--ambar); background: var(--sup2); }
+  .alg .nombre { font-family: Consolas, monospace; font-weight: 700; font-size: 13.5px; }
+  .alg .km { font-family: Consolas, monospace; font-size: 13.5px; }
+  .alg .nota { grid-column: 1 / -1; font-size: 11.5px; color: var(--tenue); }
+  .chip { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+  .AC { color: var(--verde); } .TLE, .MLE { color: var(--ambar); } .WA, .RE { color: var(--coral); }
+  .cifras { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .cifra { background: var(--sup); border: 1px solid var(--borde); border-radius: 10px; padding: 9px 10px; }
+  .cifra b { display: block; font-size: 19px; }
+  .cifra span { font-size: 11.5px; color: var(--tenue); }
+  #bateria { height: 10px; border-radius: 6px; background: var(--sup2); overflow: hidden; margin: 8px 0 4px; }
+  #nivel { height: 100%; width: 100%; background: var(--verde); }
+  #vuelo { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--azul); background: var(--azul); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .leyenda { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 12.5px; color: var(--tenue); }
+  .leyenda i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border-radius: 3px; }
+  .casilla { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 12px 0 4px; cursor: pointer; }
+  .casilla input { accent-color: var(--ambar); width: 16px; height: 16px; }
+  #recorrido { list-style: none; margin: 0; padding: 0; max-height: 236px; overflow-y: auto; border: 1px solid var(--borde); border-radius: 10px; background: var(--sup); }
+  #recorrido li { display: flex; gap: 9px; align-items: center; padding: 7px 10px; font-size: 12.5px; border-bottom: 1px solid var(--borde); cursor: pointer; }
+  #recorrido li:last-child { border-bottom: 0; }
+  #recorrido li:hover { background: var(--sup2); }
+  #recorrido span { flex: none; width: 22px; text-align: center; font: 700 11.5px Consolas, monospace; color: var(--tenue); }
+  #recorrido em { margin-left: auto; padding-left: 8px; font: normal 11.5px Consolas, monospace; color: var(--tenue); white-space: nowrap; }
+  #recorrido li.E { color: var(--verde); } #recorrido li.E span { color: var(--verde); }
+  #recorrido li.B span { color: var(--ambar); }
+  .pie { font-size: 11.5px; color: var(--tenue); line-height: 1.5; margin-top: 16px; border-top: 1px solid var(--borde); padding-top: 12px; }
+  .num { background: #fff; border: 2px solid #14121C; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+         font: 700 11px "Segoe UI", sans-serif; color: #14121C; }
+  .num.fuera { opacity: .35; }
+  .est { background: var(--verde); border: 2px solid #14121C; border-radius: 4px; width: 18px; height: 18px; }
+  .est.usada { box-shadow: 0 0 0 4px rgba(55, 211, 153, .45); }
+  .base { background: var(--ambar); border: 2px solid #14121C; width: 20px; height: 20px; transform: rotate(45deg); }
+  .dron { background: var(--azul); border: 3px solid #fff; border-radius: 50%; width: 18px; height: 18px; box-shadow: 0 0 0 3px rgba(47, 111, 237, .4); }
+  @media (max-width: 760px) { body { flex-direction: column; } #panel { width: 100%; max-height: 46%; border-right: 0; border-bottom: 1px solid var(--borde); } }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>GeoDrone: reparto con dron en La Molina</h1>
+  <p class="sub">El mismo motor en C++ del trabajo final, sobre el mapa real del distrito. Sale de la base, visita a todos los clientes, recarga donde hace falta y vuelve.</p>
+
+  <div class="rotulo">Escenario</div>
+  <div class="segmentos" id="escenarios"></div>
+
+  <div class="rotulo">Algoritmo</div>
+  <div id="algoritmos"></div>
+
+  <div class="rotulo">Ruta elegida</div>
+  <div class="cifras">
+    <div class="cifra"><b id="c-km">-</b><span>kilómetros</span></div>
+    <div class="cifra"><b id="c-rec">-</b><span>recargas</span></div>
+    <div class="cifra"><b id="c-min">-</b><span>minutos de vuelo</span></div>
+  </div>
+  <p class="sub" id="c-estado" style="margin-top:8px"></p>
+  <label class="casilla"><input type="checkbox" id="comparar"> Dibujar también la ruta del greedy</label>
+  <p class="sub" id="c-comparar"></p>
+
+  <div class="rotulo">Batería durante el vuelo</div>
+  <button id="vuelo">Simular el vuelo</button>
+  <div id="bateria"><div id="nivel"></div></div>
+  <p class="sub" id="c-bat"></p>
+
+  <div class="rotulo">Recorrido</div>
+  <ol id="recorrido"></ol>
+
+  <div class="rotulo">Leyenda</div>
+  <div class="leyenda">
+    <span><i style="background:var(--ambar);transform:rotate(45deg) scale(.8)"></i>Base (USIL)</span>
+    <span><i style="background:#fff;border-radius:50%;border:2px solid #777"></i>Cliente, en orden</span>
+    <span><i style="background:var(--verde)"></i>Estación (grifo)</span>
+    <span><i style="background:var(--azul);height:4px;vertical-align:3px"></i>Ruta del dron</span>
+    <span><i style="background:var(--coral);height:3px;vertical-align:3px"></i>Ruta del greedy</span>
+    <span><i style="background:var(--azul);border-radius:50%;border:2px solid #fff"></i>Dron en vuelo</span>
+    <span><i style="background:var(--cerro)"></i>Cerro</span>
+    <span><i style="background:var(--coral)"></i>Zona sensible</span>
+  </div>
+
+  <div class="pie" id="pie"></div>
+</div>
+<div id="mapa"></div>
+
+<script>
+const D = /*DATOS*/;
+if (!window.L) document.getElementById("mapa").innerHTML = '<p style="padding:24px;color:#333">El mapa necesita conexión a internet para cargar.</p>';
+
+const hash = decodeURIComponent(location.hash.slice(1)).split("/");
+const mapa = L.map("mapa", { zoomSnap: 0.25 });
+const calles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  { maxZoom: 19, attribution: "&copy; colaboradores de OpenStreetMap" });
+const satelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 19, attribution: "Imágenes &copy; Esri y sus proveedores" });
+let conSatelite = hash.includes("satelite");
+(conSatelite ? satelite : calles).addTo(mapa);
+L.control.layers({ "Calles": calles, "Satélite": satelite }, null, { position: "topright" }).addTo(mapa);
+L.control.scale({ imperial: false }).addTo(mapa);
+
+L.polyline(D.limite, { color: "#14121C", weight: 2, dashArray: "6 6", interactive: false }).addTo(mapa);
+const zonas = D.obstaculos.map(o => {
+  const cerro = o.tipo === "cerro";
+  return [cerro, L.polygon(o.puntos, {}).bindTooltip(cerro ? "Cerro: no se sobrevuela" : "Zona sensible (colegio o centro de salud)", { sticky: true }).addTo(mapa)];
+});
+function pintarZonas() {
+  // sobre la foto satelital los obstaculos necesitan mas contraste
+  for (const [cerro, capaZona] of zonas) {
+    capaZona.setStyle(cerro
+      ? { color: conSatelite ? "#FFD9A0" : "#8D6E63", weight: conSatelite ? 1.6 : 1.2, fillColor: conSatelite ? "#FFB020" : "#8D6E63", fillOpacity: conSatelite ? 0.16 : 0.38 }
+      : { color: "#FF6B5A", weight: conSatelite ? 1.8 : 1.2, fillColor: "#FF6B5A", fillOpacity: conSatelite ? 0.6 : 0.5 });
+  }
+}
+pintarZonas();
+mapa.on("baselayerchange", e => { conSatelite = e.layer === satelite; pintarZonas(); anotarEnlace(); });
+
+const icono = (clase, texto) => L.divIcon({ className: "", html: `<div class="${clase}">${texto ?? ""}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+const capa = L.layerGroup().addTo(mapa);
+const datasets = [...new Set(D.corridas.map(c => c.dataset))];
+let escenario = null, corrida = null, animacion = null, dron = null, vuelo = null;
+
+function anotarEnlace() {
+  // el enlace de la barra de direcciones siempre abre lo que se esta viendo
+  if (corrida) history.replaceState(null, "", "#" + [corrida.dataset, corrida.algoritmo].concat(conSatelite ? ["satelite"] : []).join("/"));
+}
+
+function elegirEscenario(ds, algoritmo) {
+  escenario = ds;
+  const suyas = D.corridas.filter(c => c.dataset === ds);
+  const conRuta = suyas.filter(c => c.ruta.length);
+  const mejor = Math.min(...conRuta.map(c => c.costo));
+  document.getElementById("escenarios").innerHTML = datasets.map(d =>
+    `<button class="${d === ds ? "activo" : ""}" data-ds="${d}">${D.corridas.find(c => c.dataset === d).clientes} clientes</button>`).join("");
+  document.getElementById("algoritmos").innerHTML = suyas.map(c => {
+    let nota = c.nota;
+    if (c.ruta.length) nota = (c.costo - mejor < 0.5 ? "la mejor ruta encontrada" : `+${((c.costo / mejor - 1) * 100).toFixed(1)} % sobre la mejor`) + " · " + c.nota;
+    return `<button class="alg" data-alg="${c.algoritmo}"><span class="nombre">${c.algoritmo}</span>
+      <span class="km">${c.ruta.length ? (c.costo / 1000).toFixed(2) + " km" : "sin ruta"}</span><span class="chip ${c.veredicto}">${c.veredicto}</span>
+      <span class="nota">${nota}</span></button>`;
+  }).join("");
+  elegirCorrida(suyas.find(c => c.algoritmo === algoritmo && c.ruta.length) || conRuta.find(c => c.costo === mejor));
+}
+
+function elegirCorrida(c) {
+  corrida = c;
+  detener();
+  capa.clearLayers();
+  document.querySelectorAll(".alg").forEach(b => b.classList.toggle("activo", b.dataset.alg === c.algoritmo));
+
+  // comparacion con el greedy, que es la referencia mas simple
+  const greedy = D.corridas.find(x => x.dataset === c.dataset && x.algoritmo === "greedy");
+  const casilla = document.getElementById("comparar");
+  casilla.disabled = c.algoritmo === "greedy";
+  if (casilla.checked && !casilla.disabled)
+    L.polyline(greedy.ruta.map(p => [p.lat, p.lon]), { color: "#FF6B5A", weight: 3, dashArray: "2 9", lineCap: "round", interactive: false }).addTo(capa);
+  const ahorro = greedy.costo - c.costo;
+  document.getElementById("c-comparar").textContent = c.algoritmo === "greedy" ? "Esta es la ruta del greedy."
+    : ahorro > 0.5 ? `${(ahorro / 1000).toFixed(2)} km menos que el greedy (${(100 * ahorro / greedy.costo).toFixed(1)} %).` : "Mide lo mismo que la del greedy.";
+
+  const linea = c.ruta.map(p => [p.lat, p.lon]);
+  L.polyline(linea, { color: "#fff", weight: 8, opacity: 0.9, interactive: false }).addTo(capa);
+  L.polyline(linea, { color: "#2F6FED", weight: 4.5, interactive: false }).addTo(capa);
+
+  const usadas = new Set(c.ruta.filter(p => p.tipo === "E").map(p => p.id));
+  D.estaciones.forEach((e, i) => L.marker([e.lat, e.lon], { icon: icono("est" + (usadas.has(i) ? " usada" : "")) })
+    .bindTooltip(`Estación ${i + 1}: ${e.nombre}` + (usadas.has(i) ? " (se recarga aquí)" : "")).addTo(capa));
+  const orden = {};
+  c.ruta.filter(p => p.tipo === "C").forEach((p, k) => orden[p.id] = k + 1);
+  D.clientes.slice(0, c.clientes).forEach((cl, i) => L.marker([cl.lat, cl.lon], { icon: icono("num", orden[i + 1]) })
+    .bindTooltip(`Parada ${orden[i + 1]}: ${cl.nombre}`).addTo(capa));
+  L.marker([D.base.lat, D.base.lon], { icon: icono("base"), zIndexOffset: 500 }).bindTooltip("Base: " + D.base.nombre).addTo(capa);
+
+  document.getElementById("c-km").textContent = (c.costo / 1000).toFixed(2);
+  document.getElementById("c-rec").textContent = c.recargas;
+  document.getElementById("c-min").textContent = (c.costo / D.velocidad / 60).toFixed(1);
+  document.getElementById("c-estado").textContent = (c.estado === "OPTIMO"
+    ? "Óptimo demostrado: no existe una ruta más corta para este escenario."
+    : c.veredicto === "TLE" ? "Se acabó el tiempo: es la mejor ruta que llevaba, validada, sin demostrar que sea la más corta."
+    : "Ruta válida, revisada por el validador independiente. No está demostrado que sea la más corta.")
+    + ` Calculada en ${(c.ms / 1000).toFixed(1)} s sobre un grafo de ${c.nodos} nodos y ${c.aristas.toLocaleString("es")} aristas.`;
+
+  // recorrido parada por parada, con la distancia acumulada
+  vuelo = { tramos: [], total: 0 };
+  for (let i = 0; i + 1 < c.ruta.length; i++) {
+    vuelo.tramos.push(Math.hypot(c.ruta[i + 1].x - c.ruta[i].x, c.ruta[i + 1].y - c.ruta[i].y));
+    vuelo.total += vuelo.tramos[i];
+  }
+  let acumulado = 0, filas = "";
+  c.ruta.forEach((p, i) => {
+    if (i) acumulado += vuelo.tramos[i - 1];
+    if (p.tipo === "V") return;
+    const nombre = p.tipo === "B" ? (i ? "Vuelve a la base" : "Sale de " + D.base.nombre)
+      : p.tipo === "E" ? "Recarga en " + D.estaciones[p.id].nombre : D.clientes[p.id - 1].nombre;
+    const marca = p.tipo === "C" ? orden[p.id] : p.tipo === "E" ? "⚡" : "◆";
+    filas += `<li class="${p.tipo}" data-lat="${p.lat}" data-lon="${p.lon}"><span>${marca}</span>${nombre}<em>${(acumulado / 1000).toFixed(1)} km</em></li>`;
+  });
+  document.getElementById("recorrido").innerHTML = filas;
+
+  mostrarEn(0);
+  mapa.fitBounds(L.latLngBounds(linea).pad(0.12));
+  anotarEnlace();
+}
+
+function pintarBateria(queda) {
+  const nivel = document.getElementById("nivel");
+  nivel.style.width = (100 * queda / D.autonomia) + "%";
+  nivel.style.background = queda < D.autonomia * 0.2 ? "var(--coral)" : queda < D.autonomia * 0.5 ? "var(--ambar)" : "var(--verde)";
+  document.getElementById("c-bat").textContent = `Quedan ${(queda / 1000).toFixed(2)} km de ${(D.autonomia / 1000).toFixed(1)} km de autonomía`;
+}
+
+// Pone el dron donde estaria despues de volar esa fraccion de la ruta (0 a 1) y calcula su bateria
+function mostrarEn(fraccion) {
+  const r = corrida.ruta;
+  let resto = Math.min(1, Math.max(0, fraccion)) * vuelo.total, bateria = D.autonomia, i = 0;
+  while (i < vuelo.tramos.length && resto >= vuelo.tramos[i]) {
+    resto -= vuelo.tramos[i];
+    bateria -= vuelo.tramos[i];
+    i++;
+    if (r[i].tipo === "E") bateria = D.autonomia;      // de la estacion sale con la bateria llena
+  }
+  const fin = i >= vuelo.tramos.length;
+  const t = fin || !vuelo.tramos[i] ? 0 : resto / vuelo.tramos[i];
+  const a = r[Math.min(i, r.length - 1)], b = r[Math.min(i + 1, r.length - 1)];
+  pintarBateria(bateria - (fin ? 0 : resto));
+  if (fraccion > 0) {
+    if (!dron) dron = L.marker([a.lat, a.lon], { icon: icono("dron"), zIndexOffset: 1000 }).addTo(capa);
+    dron.setLatLng([a.lat + (b.lat - a.lat) * t, a.lon + (b.lon - a.lon) * t]);
+  }
+  return fin;
+}
+
+function detener() {
+  if (animacion) cancelAnimationFrame(animacion);
+  animacion = null;
+  if (dron) { dron.remove(); dron = null; }
+  document.getElementById("vuelo").textContent = "Simular el vuelo";
+}
+
+function volar() {
+  if (animacion) { detener(); mostrarEn(0); return; }
+  detener();
+  document.getElementById("vuelo").textContent = "Detener";
+  const duracion = 9000 + 220 * corrida.clientes, inicio = performance.now();
+  const paso = ahora => {
+    if (mostrarEn((ahora - inicio) / duracion)) {
+      animacion = null;
+      document.getElementById("vuelo").textContent = "Simular el vuelo";
+    } else animacion = requestAnimationFrame(paso);
+  };
+  animacion = requestAnimationFrame(paso);
+}
+
+document.getElementById("escenarios").addEventListener("click", e => { if (e.target.dataset.ds) elegirEscenario(e.target.dataset.ds); });
+document.getElementById("algoritmos").addEventListener("click", e => {
+  const b = e.target.closest(".alg");
+  const c = b && D.corridas.find(x => x.dataset === escenario && x.algoritmo === b.dataset.alg);
+  if (c && c.ruta.length) elegirCorrida(c);
+});
+document.getElementById("recorrido").addEventListener("click", e => {
+  const li = e.target.closest("li");
+  if (li) mapa.flyTo([+li.dataset.lat, +li.dataset.lon], Math.max(mapa.getZoom(), 16), { duration: 0.6 });
+});
+document.getElementById("comparar").addEventListener("change", () => elegirCorrida(corrida));
+document.getElementById("vuelo").addEventListener("click", volar);
+document.getElementById("pie").innerHTML =
+  `<b>Qué es real y qué no.</b> El mapa, los cerros, los colegios, los centros de salud, los grifos y los locales son reales (OpenStreetMap). ` +
+  `Los pedidos son simulados: ${D.clientes.length} lugares sorteados con la semilla ${D.semilla}. El dron vuela en línea recta a altura fija, ` +
+  `con ${(D.autonomia / 1000).toFixed(0)} km de autonomía y ${D.velocidad} m/s, sin viento ni normativa aérea. Obstáculos: ${D.obstaculos.length} polígonos, ` +
+  `${D.vertices} vértices. Datos del mapa: &copy; colaboradores de OpenStreetMap (ODbL).`;
+
+// Se puede abrir directo en un escenario: visor.html#lamolina_40/random
+// Opciones extra separadas por "/": satelite, comparar, volar, t=0.4 (deja el dron al 40 % del recorrido)
+document.getElementById("comparar").checked = hash.includes("comparar");
+elegirEscenario(datasets.includes(hash[0]) ? hash[0] : datasets[0], hash[1]);
+const fijo = hash.find(h => h.startsWith("t="));
+if (fijo) mostrarEn(parseFloat(fijo.slice(2)));
+else if (hash.includes("volar")) volar();
+</script>
+</body>
+</html>

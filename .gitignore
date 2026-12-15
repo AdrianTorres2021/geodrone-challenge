@@ -1,0 +1,13 @@
+# programas compilados
+bin/
+*.exe
+*.o
+
+# Python
+__pycache__/
+*.pyc
+
+# salidas de trabajo del menu y del juez
+resultados/menu/
+resultados/solo_small/
+datasets/propios/

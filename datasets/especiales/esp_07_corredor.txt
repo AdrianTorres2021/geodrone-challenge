@@ -1,0 +1,22 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Pasillo angosto entre dos bloques: el vuelo directo a C1 entra justo. Costo esperado: 416.228
+NOMBRE esp_07_corredor
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 250 350
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 150
+CLIENTES
+2
+150 150
+100 300
+ESTACIONES
+0
+OBSTACULOS
+2
+4 90 152 110 152 110 250 90 250
+4 90 50 110 50 110 148 90 148

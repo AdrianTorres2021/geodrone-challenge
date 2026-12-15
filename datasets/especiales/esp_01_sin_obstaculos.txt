@@ -1,0 +1,21 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Sin obstaculos: la ruta optima es el perimetro del cuadrado. Costo esperado: 400
+NOMBRE esp_01_sin_obstaculos
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 200 200
+AUTONOMIA 1000
+VELOCIDAD 10
+RETORNA 1
+BASE
+50 50
+CLIENTES
+3
+50 150
+150 150
+150 50
+ESTACIONES
+0
+OBSTACULOS
+0

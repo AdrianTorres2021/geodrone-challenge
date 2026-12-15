@@ -1,0 +1,20 @@
+# GeoDrone Challenge - caso especial hecho a mano
+# Ida y vuelta mide 200 y la bateria es 300: no hace falta la estacion, que ademas queda fuera de alcance. Costo esperado: 200
+NOMBRE esp_11_estacion_lejana
+CATEGORIA small
+TIPO especial
+SEED 0
+MAPA 1000 1000
+AUTONOMIA 300
+VELOCIDAD 10
+RETORNA 1
+BASE
+100 100
+CLIENTES
+1
+200 100
+ESTACIONES
+1
+900 900
+OBSTACULOS
+0
