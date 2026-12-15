@@ -2,6 +2,8 @@
 
 Motor en C++17 que planifica rutas de reparto con un dron: sale de una base, visita a todos los clientes sin cruzar obstáculos, recarga donde la batería lo exige y vuelve. Incluye un juez tipo competencia que valida cada ruta y compara cinco algoritmos, y una versión sobre el mapa real de La Molina (Lima).
 
+**[Ver el mapa interactivo](https://adriantorres2021.github.io/geodrone-challenge/)**
+
 ![Vuelo simulado sobre La Molina](mapa_real/imagenes/vuelo_lamolina_16.gif)
 
 *In English: a C++17 route planner for delivery drones with polygonal obstacles, limited battery and recharge stations. It builds a visibility graph, reduces the map to a distance matrix with Dijkstra, and orders the visits with an exact branch-and-bound search or with heuristics. An independent validator and a contest-style judge check every route. The same engine, unchanged, runs on real OpenStreetMap data of a district of Lima.*
@@ -24,7 +26,7 @@ El grafo de visibilidad tiene cerca de 950 nodos y entre 20 000 y 24 000 aristas
 
 ![40 clientes, vista satelital](mapa_real/imagenes/lamolina_40_satelite.png)
 
-El mapa interactivo está en `docs/index.html`: deja elegir escenario y algoritmo, compara con el greedy, lista las paradas con su nombre real y simula el vuelo con el nivel de batería. Los detalles y los supuestos están en [mapa_real/LEEME.md](mapa_real/LEEME.md).
+El [mapa interactivo](https://adriantorres2021.github.io/geodrone-challenge/) (también en `docs/index.html`) deja elegir escenario y algoritmo, compara con el greedy, lista las paradas con su nombre real y simula el vuelo con el nivel de batería. Los detalles y los supuestos están en [mapa_real/LEEME.md](mapa_real/LEEME.md).
 
 Lo que es real y lo que no: la geografía, los cerros, los colegios, los grifos y los locales son reales; los pedidos son simulados; el dron vuela en línea recta a altura fija, sin viento, sin edificios y sin normativa aérea.
 
